@@ -54,10 +54,10 @@ measured claim: the project has no adoption or impact data yet.
 | Unit and API tests (116 tests) | Pass locally on Windows 11, Python 3.12, SQLite |
 | Validation on synthetic data | Run locally on 2026-12-12 (UTC timestamp in the report); 9 of 9 predefined criteria passed - see caveats below |
 | `pip install -e .` and a wheel install | Verified in a throw-away virtual environment |
-| PostgreSQL persistence | **Not exercised in the development environment.** Same SQLAlchemy code path; verified only once the CI PostgreSQL job runs |
-| Docker image / `docker-compose.yml` | **Not built or run in the development environment.** Verified only once CI runs |
-| GitHub Actions workflow | Written, **never executed** (repository not yet published) |
-| Python 3.11 | Declared and in the CI matrix, **not run locally** |
+| PostgreSQL persistence | Not exercised in the development environment. The CI job that runs the test suite against a PostgreSQL service container passed on its first run (2026-12-13 (UTC), Python 3.11 and 3.12). The validation itself was run on SQLite only |
+| Docker image / `docker-compose.yml` | Not built in the development environment. The CI job that builds the image and checks `/health` passed on its first run (2026-12-13 (UTC)). `docker-compose.yml` itself has **not** been run |
+| GitHub Actions workflow | First run on 2026-12-13 (UTC): all five jobs passed (SQLite and PostgreSQL on Python 3.11 and 3.12, Docker build) |
+| Python 3.11 | Run in CI only (Ubuntu); local development used 3.12 |
 | Business Central mapping | Illustrative example from public documentation with synthetic payloads. **Not tested against a live Business Central tenant.** No HTTP connector, authentication or paging is implemented |
 | Real ERP / TMS data | **None used, none tested** |
 | Jupyter notebook | Valid notebook file; its code cells were run as a plain Python script, **not executed in Jupyter** (no saved outputs) |

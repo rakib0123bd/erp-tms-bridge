@@ -22,14 +22,14 @@ Stated plainly so that nobody over-reads the results.
 
 ## Environment
 
-* **PostgreSQL has not been run.** Tests and validation ran on SQLite. PostgreSQL is the
-  intended production database and uses the same SQLAlchemy code, but that path is verified
-  only once the CI service-container job has run. Expect to find issues there.
-* **Docker has not been run.** `Dockerfile` and `docker-compose.yml` were written without a
-  Docker daemon available; they are built and smoke-tested only by CI.
-* **The CI workflow itself has never executed** (the repository has not been published).
-* **Only Python 3.12 on Windows 11 was run locally.** Python 3.11 and Linux are declared and in
-  the CI matrix but untested.
+* **PostgreSQL has been run only in CI.** Local tests and the whole validation ran on SQLite.
+  The CI job that runs the test suite against a PostgreSQL 16 service container passed on its
+  first run (2026-12-13 (UTC)). No validation, load or concurrency testing has been done on PostgreSQL.
+* **Docker has been run only in CI.** The image was written without a Docker daemon available;
+  the CI job that builds it and checks `/health` passed on its first run (2026-12-13 (UTC)).
+  `docker-compose.yml` has not been run anywhere.
+* **CI has run once.** The first GitHub Actions run (2026-12-13 (UTC)) passed all five jobs.
+* **Only Python 3.12 on Windows 11 was run locally.** Python 3.11 and Linux are covered by CI only.
 * **Latency figures are local.** One machine, SQLite, single process, one measurement per seed,
   with other workloads running on the machine. They are not a benchmark and say nothing about
   PostgreSQL, network latency or concurrent load. Ingestion uses row-by-row upserts and
