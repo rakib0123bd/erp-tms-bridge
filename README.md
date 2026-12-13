@@ -65,7 +65,7 @@ measured claim: the project has no adoption or impact data yet.
 | Independent technical reviews | Not yet available - see `docs/reviews/README.md` |
 | User feedback, pilots, adoption | Not yet available |
 | Demo video, screenshots | Not yet available |
-| Tagged releases / PyPI package | Not yet available |
+| Tagged releases / PyPI package | v0.1.0 is tagged and published as a GitHub release (December 2026). It is not archived and has no DOI yet. No PyPI package |
 
 This project is not affiliated with, sponsored by, or endorsed by Microsoft. "Dynamics 365" and
 "Business Central" are trademarks of Microsoft. No proprietary or employer data is used anywhere.
@@ -189,7 +189,7 @@ tests/              pytest suite
 
 Not commitments; none of this exists yet.
 
-- Run CI, fix whatever the PostgreSQL and Docker jobs reveal, and publish a tagged release.
+- Exercise `docker-compose.yml` and widen PostgreSQL testing beyond the CI suite.
 - Archive a release on Zenodo and add the DOI to `CITATION.cff`.
 - Obtain independent technical reviews and record them under `docs/reviews/`.
 - Test the Business Central mapping against a sandbox tenant; add paging and authentication helpers.

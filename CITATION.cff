@@ -1,4 +1,4 @@
-# No DOI has been minted and no tagged release has been published yet.
+# No DOI has been minted yet. v0.1.0 is tagged as a GitHub release but is not archived.
 # When a Zenodo DOI exists it will be added here under "identifiers"; until then cite the repository URL.
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below. No DOI is available yet."

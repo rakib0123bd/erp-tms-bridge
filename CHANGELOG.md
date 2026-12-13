@@ -9,7 +9,7 @@ Nothing yet. Planned work is listed in the README roadmap.
 
 ## [0.1.0] - 2026-12-12
 
-Initial prototype. No tagged release, package upload or DOI exists yet.
+First tagged release. Initial prototype. No package upload or DOI exists yet.
 
 ### Added
 - Canonical JSON Schemas (draft 2020-12): purchase order, shipment, goods receipt, inventory
