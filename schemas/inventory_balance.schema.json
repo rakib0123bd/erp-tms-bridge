@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rakib0123bd/erp-tms-bridge/blob/main/schemas/inventory_balance.schema.json",
+  "title": "Canonical inventory balance snapshot",
+  "description": "snapshot=opening is the baseline the bridge starts from; snapshot=current is the balance the ERP reports now.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sku", "location_code", "quantity_on_hand", "as_of", "snapshot"],
+  "properties": {
+    "sku": {"type": "string", "minLength": 1},
+    "location_code": {"type": "string", "minLength": 1},
+    "quantity_on_hand": {"type": "number"},
+    "as_of": {"type": "string", "format": "date"},
+    "snapshot": {"type": "string", "enum": ["opening", "current"]}
+  }
+}

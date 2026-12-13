@@ -1,0 +1,15 @@
+[
+  {
+    "_note": "SYNTHETIC sample for the fictional 'Example TMS' mapping. Field names are invented.",
+    "loadId": "SHP-000001",
+    "references": {"purchaseOrder": "po 10001", "billOfLading": "SYNTHBL0000001"},
+    "carrierName": "SYNTH-CARRIER-02",
+    "equipment": {"containerNo": "demu1234567", "type": "40HC"},
+    "portOfLoading": "CNSHA",
+    "portOfDischarge": "USLAX",
+    "transportMode": "FCL",
+    "departure": {"scheduled": "2026-09-22T00:00:00Z"},
+    "arrival": {"scheduled": "2026-10-24T00:00:00Z"},
+    "items": [{"itemCode": "SKU-0007", "quantity": 240}, {"itemCode": "SKU-0019", "quantity": 80}]
+  }
+]

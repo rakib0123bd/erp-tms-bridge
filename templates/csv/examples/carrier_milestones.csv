@@ -1,0 +1,5 @@
+event_id,shipment_id,event_code,event_time,location,source,estimated_delivery
+EVT-0000001,SHP-000001,BOOKED,2026-09-18T09:00:00Z,CNSHA,synthetic-carrier-feed,
+EVT-0000002,SHP-000001,DEPARTED_ORIGIN,2026-09-22T10:00:00Z,CNSHA,synthetic-carrier-feed,2026-10-26T12:00:00Z
+EVT-0000003,SHP-000001,VESSEL_ARRIVED,2026-10-21T13:00:00Z,USLAX,synthetic-carrier-feed,2026-10-26T12:00:00Z
+EVT-0000004,SHP-000001,DELIVERED,2026-10-26T14:30:00Z,USLAX,synthetic-carrier-feed,

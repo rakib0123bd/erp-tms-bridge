@@ -1,0 +1,21 @@
+vendor_id,name,country,blocked
+V-1001,Synthetic Vendor 01,CN,false
+V-1002,Synthetic Vendor 02,CN,false
+V-1003,Synthetic Vendor 03,KR,false
+V-1004,Synthetic Vendor 04,VN,false
+V-1005,Synthetic Vendor 05,VN,false
+V-1006,Synthetic Vendor 06,VN,false
+V-1007,Synthetic Vendor 07,CN,false
+V-1008,Synthetic Vendor 08,MX,false
+V-1009,Synthetic Vendor 09,CN,false
+V-1010,Synthetic Vendor 10,MX,false
+V-1011,Synthetic Vendor 11,DE,false
+V-1012,Synthetic Vendor 12,CN,false
+V-1013,Synthetic Vendor 13,CN,false
+V-1014,Synthetic Vendor 14,CN,false
+V-1015,Synthetic Vendor 15,VN,false
+V-1016,Synthetic Vendor 16,VN,false
+V-1017,Synthetic Vendor 17,MX,false
+V-1018,Synthetic Vendor 18,MX,false
+V-1019,Synthetic Vendor 19,CN,false
+V-1020,Synthetic Vendor 20,MX,false

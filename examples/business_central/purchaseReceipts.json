@@ -1,0 +1,20 @@
+{
+  "_note": "SYNTHETIC sample shaped like a Business Central API v2.0 response to GET purchaseReceipts?$expand=purchaseReceiptLines. Not exported from any real tenant.",
+  "value": [
+    {
+      "id": "00000000-0000-4000-8000-000000000401",
+      "number": "107001",
+      "postingDate": "2026-10-28",
+      "vendorNumber": "V-1003",
+      "vendorName": "Synthetic Components Co.",
+      "currencyCode": "USD",
+      "orderNumber": "PO-10001",
+      "lastModifiedDateTime": "2026-10-28T17:20:00Z",
+      "purchaseReceiptLines": [
+        {"id": "00000000-0000-4000-8000-000000000501", "documentId": "00000000-0000-4000-8000-000000000401", "sequence": 10000, "lineType": "Item", "lineObjectNumber": "SKU-0007", "description": "Synthetic bracket", "unitOfMeasureCode": "PCS", "unitCost": 4.15, "quantity": 240, "expectedReceiptDate": "2026-10-30"},
+        {"id": "00000000-0000-4000-8000-000000000502", "documentId": "00000000-0000-4000-8000-000000000401", "sequence": 20000, "lineType": "Item", "lineObjectNumber": "SKU-0019", "description": "Synthetic housing", "unitOfMeasureCode": "PCS", "unitCost": 21.5, "quantity": 76, "expectedReceiptDate": "2026-10-30"},
+        {"id": "00000000-0000-4000-8000-000000000503", "documentId": "00000000-0000-4000-8000-000000000401", "sequence": 30000, "lineType": " ", "lineObjectNumber": "", "description": "Deliver to dock 2", "quantity": 0}
+      ]
+    }
+  ]
+}

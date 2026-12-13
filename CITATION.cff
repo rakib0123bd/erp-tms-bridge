@@ -1,0 +1,24 @@
+# No DOI has been minted and no tagged release has been published yet.
+# When a Zenodo DOI exists it will be added here under "identifiers"; until then cite the repository URL.
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below. No DOI is available yet."
+title: "ERP-TMS Bridge: Open-Source Enterprise Logistics Integration Framework"
+abstract: >-
+  A vendor-neutral research prototype that connects Transportation Management Systems with
+  Enterprise Resource Planning systems: canonical JSON Schemas, purchase-order/shipment
+  matching, goods-receipt reconciliation, inventory synchronization, carrier milestone
+  processing and typed exception detection. Validated on synthetic data only.
+type: software
+authors:
+  - family-names: "Hasan"
+    given-names: "Molla Al Rakib"
+version: "0.1.0"
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/rakib0123bd/erp-tms-bridge"
+keywords:
+  - ERP
+  - TMS
+  - logistics integration
+  - supply chain
+  - reconciliation

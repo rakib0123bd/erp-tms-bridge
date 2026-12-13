@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rakib0123bd/erp-tms-bridge/blob/main/schemas/goods_receipt.schema.json",
+  "title": "Canonical goods receipt (one record per received line)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["receipt_id", "po_number", "sku", "quantity_received", "receipt_date", "location_code"],
+  "properties": {
+    "receipt_id": {"type": "string", "minLength": 1},
+    "po_number": {"type": "string", "minLength": 1},
+    "shipment_id": {"type": ["string", "null"]},
+    "sku": {"type": "string", "minLength": 1},
+    "quantity_received": {"type": "number", "minimum": 0},
+    "receipt_date": {"type": "string", "format": "date"},
+    "location_code": {"type": "string", "minLength": 1}
+  }
+}

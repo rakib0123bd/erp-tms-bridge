@@ -1,0 +1,7 @@
+[
+  {"eventId": "EVT-0000001", "loadId": "SHP-000001", "statusCode": "BK", "occurredAt": "2026-09-18T09:00:00+00:00", "unlocode": "cnsha", "provider": "synthetic-feed"},
+  {"eventId": "EVT-0000002", "loadId": "SHP-000001", "statusCode": "DP", "occurredAt": "2026-09-22T10:00:00+00:00", "unlocode": "CNSHA", "provider": "synthetic-feed", "estimatedDelivery": "2026-10-26T12:00:00+00:00"},
+  {"eventId": "EVT-0000003", "loadId": "SHP-000001", "statusCode": "CUSTOMS_HOLD", "occurredAt": "2026-10-21T08:00:00+00:00", "unlocode": "USLAX", "provider": "synthetic-feed"},
+  {"eventId": "EVT-0000004", "loadId": "SHP-000001", "statusCode": "VA", "occurredAt": "2026-10-21T06:00:00-07:00", "unlocode": "USLAX", "provider": "synthetic-feed"},
+  {"eventId": "EVT-0000005", "loadId": "SHP-000001", "statusCode": "DL", "occurredAt": "2026-10-26T14:30:00+00:00", "unlocode": "USLAX", "provider": "synthetic-feed"}
+]

@@ -1,0 +1,8 @@
+{
+  "_note": "SYNTHETIC sample shaped like a Business Central API v2.0 response to GET items. Not exported from any real tenant.",
+  "value": [
+    {"id": "00000000-0000-4000-8000-000000000601", "number": "SKU-0007", "displayName": "Synthetic bracket", "type": "Inventory", "blocked": false, "inventory": 1240, "unitCost": 4.15, "baseUnitOfMeasureCode": "PCS", "lastModifiedDateTime": "2026-10-28T17:20:00Z"},
+    {"id": "00000000-0000-4000-8000-000000000602", "number": "SKU-0019", "displayName": "Synthetic housing", "type": "Inventory", "blocked": false, "inventory": 316, "unitCost": 21.5, "baseUnitOfMeasureCode": "PCS", "lastModifiedDateTime": "2026-10-28T17:20:00Z"},
+    {"id": "00000000-0000-4000-8000-000000000603", "number": "SVC-FREIGHT", "displayName": "Synthetic freight service", "type": "Service", "blocked": false, "inventory": 0, "unitCost": 0, "baseUnitOfMeasureCode": "EA", "lastModifiedDateTime": "2026-08-01T00:00:00Z"}
+  ]
+}

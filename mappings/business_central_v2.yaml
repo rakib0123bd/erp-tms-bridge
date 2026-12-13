@@ -1,0 +1,76 @@
+# ILLUSTRATIVE EXAMPLE - Microsoft Dynamics 365 Business Central API v2.0 -> canonical ERP-TMS Bridge records.
+#
+# * Field names are taken ONLY from Microsoft's public API (v2.0) reference on Microsoft Learn
+#   (resource pages checked on 2026-12-12; URLs in docs/implementation_guide.md).
+# * Exercised only with SYNTHETIC sample payloads (examples/business_central/). It has NOT been
+#   tested against a live Business Central tenant.
+# * This project is not affiliated with, sponsored by, or endorsed by Microsoft.
+#
+# Expected request shapes (standard OData $expand of the documented navigation properties):
+#   GET .../api/v2.0/companies({id})/purchaseOrders?$expand=purchaseOrderLines
+#   GET .../api/v2.0/companies({id})/purchaseReceipts?$expand=purchaseReceiptLines
+#   GET .../api/v2.0/companies({id})/items
+#   GET .../api/v2.0/companies({id})/vendors
+name: business_central_v2
+source_system: Microsoft Dynamics 365 Business Central API v2.0 (illustrative, built from public documentation)
+# Values treated as "no value". "0001-01-01" as the empty-date placeholder is an ASSUMPTION about
+# tenant behaviour, not something stated on the resource pages; adjust after testing on a tenant.
+null_values: ["", "0001-01-01"]
+
+entities:
+  purchaseOrders:
+    canonical: purchase_order
+    fields:
+      po_number: {source: number, required: true}
+      vendor_id: {source: vendorNumber, required: true}
+      order_date: {source: orderDate, transform: date, required: true}
+      status:
+        source: status
+        map: {Draft: draft, "In Review": in_review, Open: open}
+        default: open
+      currency: {source: currencyCode, default: USD}   # assumption: blank currency code == local currency (USD)
+    children:
+      lines:
+        source: purchaseOrderLines
+        filter: {field: lineType, equals: Item}
+        fields:
+          line_number: {source: sequence, transform: int, required: true}
+          sku: {source: lineObjectNumber, required: true}
+          quantity_ordered: {source: quantity, transform: float, required: true}
+          unit_of_measure: unitOfMeasureCode
+          promised_date: {source: expectedReceiptDate, transform: date}
+
+  purchaseReceipts:
+    canonical: goods_receipt
+    explode: purchaseReceiptLines          # one canonical goods receipt per receipt line
+    child_filter: {field: lineType, equals: Item}
+    fields:
+      receipt_id: {template: "{parent.number}-{sequence}", required: true}
+      po_number: {source: parent.orderNumber, required: true}
+      sku: {source: lineObjectNumber, required: true}
+      quantity_received: {source: quantity, transform: float, required: true}
+      receipt_date: {source: parent.postingDate, transform: date, required: true}
+      # The documented purchaseReceiptLine resource exposes no location field, and no TMS shipment
+      # reference; a single placeholder location is used and shipment_id is left unset.
+      location_code: {const: MAIN}
+
+  items:
+    canonical: inventory_balance
+    filter: {field: type, equals: Inventory}
+    fields:
+      sku: {source: number, required: true}
+      location_code: {const: MAIN}         # items.inventory is a company-wide total, not per location
+      quantity_on_hand: {source: inventory, transform: float, required: true}
+      as_of: {context: extracted_on, required: true}
+      snapshot: {const: current}
+
+  vendors:
+    canonical: vendor
+    fields:
+      vendor_id: {source: number, required: true}
+      name: {source: displayName, required: true}
+      country: country
+      blocked:
+        source: blocked
+        map: {" ": false, Payment: true, All: true}
+        default: false

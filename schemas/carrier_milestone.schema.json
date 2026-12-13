@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rakib0123bd/erp-tms-bridge/blob/main/schemas/carrier_milestone.schema.json",
+  "title": "Canonical carrier milestone event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "shipment_id", "event_code", "event_time"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "shipment_id": {"type": "string", "minLength": 1},
+    "event_code": {"type": "string", "enum": ["BOOKED", "DEPARTED_ORIGIN", "VESSEL_ARRIVED", "DISCHARGED", "GATE_OUT", "DELIVERED"]},
+    "event_time": {"type": "string", "format": "date-time"},
+    "location": {"type": ["string", "null"], "pattern": "^[A-Z]{2}[A-Z0-9]{3}$"},
+    "source": {"type": ["string", "null"]},
+    "estimated_delivery": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

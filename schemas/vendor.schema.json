@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rakib0123bd/erp-tms-bridge/blob/main/schemas/vendor.schema.json",
+  "title": "Canonical vendor (reference data)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vendor_id", "name"],
+  "properties": {
+    "vendor_id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "country": {"type": ["string", "null"]},
+    "blocked": {"type": "boolean"}
+  }
+}

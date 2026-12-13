@@ -1,0 +1,37 @@
+{
+  "_note": "SYNTHETIC sample shaped like a Business Central API v2.0 response to GET purchaseOrders?$expand=purchaseOrderLines. Not exported from any real tenant. Only a subset of the documented properties is shown.",
+  "value": [
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "number": "PO-10001",
+      "orderDate": "2026-09-14",
+      "postingDate": "2026-09-14",
+      "vendorId": "00000000-0000-4000-8000-000000000201",
+      "vendorNumber": "V-1003",
+      "vendorName": "Synthetic Components Co.",
+      "currencyCode": "USD",
+      "requestedReceiptDate": "2026-10-30",
+      "fullyReceived": false,
+      "status": "Open",
+      "lastModifiedDateTime": "2026-09-14T15:02:11Z",
+      "purchaseOrderLines": [
+        {"id": "00000000-0000-4000-8000-000000000301", "documentId": "00000000-0000-4000-8000-000000000101", "sequence": 10000, "lineType": "Item", "lineObjectNumber": "SKU-0007", "description": "Synthetic bracket", "unitOfMeasureCode": "PCS", "quantity": 240, "directUnitCost": 4.15, "expectedReceiptDate": "2026-10-30", "receivedQuantity": 0},
+        {"id": "00000000-0000-4000-8000-000000000302", "documentId": "00000000-0000-4000-8000-000000000101", "sequence": 20000, "lineType": "Item", "lineObjectNumber": "SKU-0019", "description": "Synthetic housing", "unitOfMeasureCode": "PCS", "quantity": 80, "directUnitCost": 21.5, "expectedReceiptDate": "0001-01-01", "receivedQuantity": 0},
+        {"id": "00000000-0000-4000-8000-000000000303", "documentId": "00000000-0000-4000-8000-000000000101", "sequence": 30000, "lineType": "Comment", "lineObjectNumber": "", "description": "Deliver to dock 2", "quantity": 0}
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "number": "PO-10002",
+      "orderDate": "2026-09-20",
+      "vendorNumber": "V-1011",
+      "vendorName": "Synthetic Fasteners Ltd.",
+      "currencyCode": "",
+      "status": "In Review",
+      "lastModifiedDateTime": "2026-09-21T09:40:00Z",
+      "purchaseOrderLines": [
+        {"id": "00000000-0000-4000-8000-000000000304", "documentId": "00000000-0000-4000-8000-000000000102", "sequence": 10000, "lineType": "Item", "lineObjectNumber": "SKU-0033", "description": "Synthetic fastener kit", "unitOfMeasureCode": "BOX", "quantity": 500, "directUnitCost": 1.2, "expectedReceiptDate": "2026-11-05"}
+      ]
+    }
+  ]
+}

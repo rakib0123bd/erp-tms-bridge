@@ -1,0 +1,1241 @@
+{
+  "schema": "erptmsbridge.validation/v1",
+  "generated_at": "2026-12-13T03:35:12+00:00",
+  "data_label": "synthetic",
+  "package_version": "0.1.0",
+  "protocol_sha256": "afdc0f2a66e2a273c3d282bed96e54d6a06228c08ccd394a267a96cdcdd723c6",
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "logical_cpus": 8,
+    "sqlalchemy": "2.1.10",
+    "sqlite": "3.49.1",
+    "database": "sqlite (temporary file)",
+    "note": "Timings are local, single-process and hardware-dependent; not a production benchmark."
+  },
+  "bridge_config": {
+    "as_of": "2026-11-30",
+    "qty_tolerance_pct": 0.02,
+    "qty_tolerance_abs": 1.0,
+    "date_window_days": 14,
+    "receipt_grace_days": 7,
+    "overdue_po_grace_days": 14,
+    "drift_tolerance": 0.5,
+    "fuzzy_min_score": 0.75,
+    "typo_min_score": 0.85,
+    "fuzzy_min_margin": 0.05
+  },
+  "scenarios": {
+    "baseline": {
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "n_pos": 400,
+      "generator": "SynthConfig defaults"
+    },
+    "stress": {
+      "seeds": [
+        201,
+        202,
+        203
+      ],
+      "n_pos": 400,
+      "generator": {
+        "ref_format_rate": 0.3,
+        "ref_null_rate": 0.15,
+        "ref_typo_rate": 0.1,
+        "split_rate": 0.25,
+        "link_rate": 0.3,
+        "defect_rate": 0.04
+      }
+    }
+  },
+  "datasets": [
+    {
+      "seed": 101,
+      "record_counts": {
+        "purchase_order": 390,
+        "shipment": 420,
+        "goods_receipt": 640,
+        "inventory_balance": 240,
+        "carrier_milestone": 2320,
+        "vendor": 20
+      },
+      "injected_defects": {
+        "date_mismatch": 30,
+        "duplicate": 20,
+        "inventory_drift": 10,
+        "missing_in_erp": 10,
+        "missing_in_tms": 12,
+        "quantity_mismatch": 20,
+        "unreceipted_delivery": 10
+      }
+    },
+    {
+      "seed": 102,
+      "record_counts": {
+        "purchase_order": 390,
+        "shipment": 430,
+        "goods_receipt": 659,
+        "inventory_balance": 240,
+        "carrier_milestone": 2368,
+        "vendor": 20
+      },
+      "injected_defects": {
+        "date_mismatch": 30,
+        "duplicate": 20,
+        "inventory_drift": 10,
+        "missing_in_erp": 10,
+        "missing_in_tms": 12,
+        "quantity_mismatch": 20,
+        "unreceipted_delivery": 10
+      }
+    },
+    {
+      "seed": 103,
+      "record_counts": {
+        "purchase_order": 390,
+        "shipment": 419,
+        "goods_receipt": 642,
+        "inventory_balance": 240,
+        "carrier_milestone": 2329,
+        "vendor": 20
+      },
+      "injected_defects": {
+        "date_mismatch": 30,
+        "duplicate": 20,
+        "inventory_drift": 10,
+        "missing_in_erp": 11,
+        "missing_in_tms": 12,
+        "quantity_mismatch": 20,
+        "unreceipted_delivery": 10
+      }
+    },
+    {
+      "seed": 104,
+      "record_counts": {
+        "purchase_order": 390,
+        "shipment": 431,
+        "goods_receipt": 655,
+        "inventory_balance": 240,
+        "carrier_milestone": 2290,
+        "vendor": 20
+      },
+      "injected_defects": {
+        "date_mismatch": 30,
+        "duplicate": 20,
+        "inventory_drift": 10,
+        "missing_in_erp": 11,
+        "missing_in_tms": 12,
+        "quantity_mismatch": 20,
+        "unreceipted_delivery": 10
+      }
+    },
+    {
+      "seed": 105,
+      "record_counts": {
+        "purchase_order": 390,
+        "shipment": 428,
+        "goods_receipt": 694,
+        "inventory_balance": 240,
+        "carrier_milestone": 2352,
+        "vendor": 20
+      },
+      "injected_defects": {
+        "date_mismatch": 30,
+        "duplicate": 20,
+        "inventory_drift": 10,
+        "missing_in_erp": 13,
+        "missing_in_tms": 12,
+        "quantity_mismatch": 20,
+        "unreceipted_delivery": 10
+      }
+    }
+  ],
+  "baseline": {
+    "pooled": {
+      "matching": {
+        "tp": 2069,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.9980704293294742,
+        "f1": 0.9990342829550941,
+        "true_unmatched": 55,
+        "false_match_of_orphan_shipment": 0
+      },
+      "matching_recall_by_reference_noise": {
+        "clean": {
+          "pairs": 1492,
+          "recall": 1.0
+        },
+        "format": {
+          "pairs": 415,
+          "recall": 1.0
+        },
+        "null": {
+          "pairs": 103,
+          "recall": 1.0
+        },
+        "typo": {
+          "pairs": 63,
+          "recall": 0.9365079365079365
+        }
+      },
+      "exceptions_by_type": {
+        "missing_in_erp": {
+          "tp": 55,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.9322033898305084,
+          "recall": 1.0,
+          "f1": 0.9649122807017544
+        },
+        "missing_in_tms": {
+          "tp": 60,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871
+        },
+        "duplicate": {
+          "tp": 100,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "quantity_mismatch": {
+          "tp": 99,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.99,
+          "f1": 0.9949748743718593
+        },
+        "date_mismatch": {
+          "tp": 150,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unreceipted_delivery": {
+          "tp": 50,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "inventory_drift": {
+          "tp": 50,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "exceptions_micro": {
+        "tp": 564,
+        "fp": 8,
+        "fn": 1,
+        "precision": 0.986013986013986,
+        "recall": 0.9982300884955753,
+        "f1": 0.9920844327176782
+      },
+      "exceptions_macro_f1": 0.9896612986510692,
+      "exceptions_min_recall": 0.99,
+      "line_status_accuracy": 0.9976987982613142,
+      "line_status_counts": {
+        "correct": 3902,
+        "total": 3911
+      },
+      "milestone_status_accuracy": 1.0,
+      "milestone_status_counts": {
+        "correct": 2128,
+        "total": 2128
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 101,
+        "matching": {
+          "tp": 410,
+          "fp": 0,
+          "true_unmatched": 10
+        },
+        "matching_by_reference_noise": {
+          "clean": {
+            "tp": 303,
+            "true_unmatched": 7
+          },
+          "format": {
+            "tp": 80,
+            "true_unmatched": 3
+          },
+          "null": {
+            "tp": 16
+          },
+          "typo": {
+            "tp": 11
+          }
+        },
+        "match_methods": {
+          "exact": 303,
+          "normalized": 80,
+          "fuzzy": 27,
+          "unmatched": 10
+        },
+        "exceptions": {
+          "missing_in_erp": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "missing_in_tms": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "duplicate": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity_mismatch": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "date_mismatch": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unreceipted_delivery": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "inventory_drift": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "lines": {
+          "correct": 764,
+          "total": 764
+        },
+        "milestone_status": {
+          "correct": 420,
+          "total": 420
+        }
+      },
+      {
+        "seed": 102,
+        "matching": {
+          "tp": 420,
+          "fp": 0,
+          "true_unmatched": 10
+        },
+        "matching_by_reference_noise": {
+          "clean": {
+            "tp": 303,
+            "true_unmatched": 8
+          },
+          "format": {
+            "tp": 82,
+            "true_unmatched": 2
+          },
+          "typo": {
+            "tp": 14
+          },
+          "null": {
+            "tp": 21
+          }
+        },
+        "match_methods": {
+          "exact": 303,
+          "normalized": 82,
+          "unmatched": 10,
+          "fuzzy": 35
+        },
+        "exceptions": {
+          "missing_in_erp": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "missing_in_tms": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "duplicate": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity_mismatch": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "date_mismatch": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unreceipted_delivery": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "inventory_drift": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "lines": {
+          "correct": 771,
+          "total": 771
+        },
+        "milestone_status": {
+          "correct": 430,
+          "total": 430
+        }
+      },
+      {
+        "seed": 103,
+        "matching": {
+          "tp": 407,
+          "fp": 0,
+          "true_unmatched": 11,
+          "fn": 1
+        },
+        "matching_by_reference_noise": {
+          "format": {
+            "tp": 77,
+            "true_unmatched": 3
+          },
+          "clean": {
+            "tp": 293,
+            "true_unmatched": 6
+          },
+          "null": {
+            "tp": 23
+          },
+          "typo": {
+            "tp": 14,
+            "true_unmatched": 2,
+            "fn": 1
+          }
+        },
+        "match_methods": {
+          "normalized": 77,
+          "exact": 293,
+          "fuzzy": 37,
+          "unmatched": 12
+        },
+        "exceptions": {
+          "missing_in_erp": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 0
+          },
+          "missing_in_tms": {
+            "tp": 12,
+            "fp": 1,
+            "fn": 0
+          },
+          "duplicate": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity_mismatch": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "date_mismatch": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unreceipted_delivery": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "inventory_drift": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "lines": {
+          "correct": 773,
+          "total": 776
+        },
+        "milestone_status": {
+          "correct": 419,
+          "total": 419
+        }
+      },
+      {
+        "seed": 104,
+        "matching": {
+          "tp": 419,
+          "fp": 0,
+          "true_unmatched": 11,
+          "fn": 1
+        },
+        "matching_by_reference_noise": {
+          "clean": {
+            "tp": 294,
+            "true_unmatched": 9
+          },
+          "format": {
+            "tp": 92,
+            "true_unmatched": 2
+          },
+          "null": {
+            "tp": 25
+          },
+          "typo": {
+            "tp": 8,
+            "fn": 1
+          }
+        },
+        "match_methods": {
+          "exact": 294,
+          "normalized": 92,
+          "fuzzy": 33,
+          "unmatched": 12
+        },
+        "exceptions": {
+          "missing_in_erp": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 0
+          },
+          "missing_in_tms": {
+            "tp": 12,
+            "fp": 1,
+            "fn": 0
+          },
+          "duplicate": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity_mismatch": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "date_mismatch": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unreceipted_delivery": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "inventory_drift": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "lines": {
+          "correct": 788,
+          "total": 790
+        },
+        "milestone_status": {
+          "correct": 431,
+          "total": 431
+        }
+      },
+      {
+        "seed": 105,
+        "matching": {
+          "tp": 413,
+          "fp": 0,
+          "true_unmatched": 13,
+          "fn": 2
+        },
+        "matching_by_reference_noise": {
+          "clean": {
+            "tp": 299,
+            "true_unmatched": 10
+          },
+          "format": {
+            "tp": 84,
+            "true_unmatched": 1
+          },
+          "typo": {
+            "tp": 12,
+            "fn": 2,
+            "true_unmatched": 1
+          },
+          "null": {
+            "tp": 18,
+            "true_unmatched": 1
+          }
+        },
+        "match_methods": {
+          "exact": 299,
+          "normalized": 84,
+          "fuzzy": 30,
+          "unmatched": 15
+        },
+        "exceptions": {
+          "missing_in_erp": {
+            "tp": 13,
+            "fp": 2,
+            "fn": 0
+          },
+          "missing_in_tms": {
+            "tp": 12,
+            "fp": 2,
+            "fn": 0
+          },
+          "duplicate": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity_mismatch": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 1
+          },
+          "date_mismatch": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0
+          },
+          "unreceipted_delivery": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "inventory_drift": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "lines": {
+          "correct": 806,
+          "total": 810
+        },
+        "milestone_status": {
+          "correct": 428,
+          "total": 428
+        }
+      }
+    ]
+  },
+  "stress": {
+    "pooled": {
+      "matching": {
+        "tp": 1359,
+        "fp": 5,
+        "fn": 36,
+        "precision": 0.9963343108504399,
+        "recall": 0.9741935483870968,
+        "f1": 0.9851395433127945,
+        "true_unmatched": 54,
+        "false_match_of_orphan_shipment": 1
+      },
+      "matching_recall_by_reference_noise": {
+        "clean": {
+          "pairs": 626,
+          "recall": 1.0
+        },
+        "format": {
+          "pairs": 429,
+          "recall": 1.0
+        },
+        "null": {
+          "pairs": 202,
+          "recall": 0.9108910891089109
+        },
+        "typo": {
+          "pairs": 138,
+          "recall": 0.8695652173913043
+        }
+      },
+      "exceptions_by_type": {
+        "missing_in_erp": {
+          "tp": 54,
+          "fp": 32,
+          "fn": 1,
+          "precision": 0.627906976744186,
+          "recall": 0.9818181818181818,
+          "f1": 0.7659574468085107
+        },
+        "missing_in_tms": {
+          "tp": 53,
+          "fp": 17,
+          "fn": 1,
+          "precision": 0.7571428571428571,
+          "recall": 0.9814814814814815,
+          "f1": 0.8548387096774194
+        },
+        "duplicate": {
+          "tp": 96,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "quantity_mismatch": {
+          "tp": 93,
+          "fp": 10,
+          "fn": 3,
+          "precision": 0.9029126213592233,
+          "recall": 0.96875,
+          "f1": 0.9346733668341708
+        },
+        "date_mismatch": {
+          "tp": 144,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9863013698630136,
+          "recall": 1.0,
+          "f1": 0.993103448275862
+        },
+        "unreceipted_delivery": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "inventory_drift": {
+          "tp": 48,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "exceptions_micro": {
+        "tp": 536,
+        "fp": 61,
+        "fn": 5,
+        "precision": 0.897822445561139,
+        "recall": 0.9907578558225508,
+        "f1": 0.9420035149384886
+      },
+      "exceptions_macro_f1": 0.935510424513709,
+      "exceptions_min_recall": 0.96875,
+      "line_status_accuracy": 0.9822664359861591,
+      "line_status_counts": {
+        "correct": 2271,
+        "total": 2312
+      },
+      "milestone_status_accuracy": 1.0,
+      "milestone_status_counts": {
+        "correct": 1450,
+        "total": 1450
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 201,
+        "matching": {
+          "tp": 444,
+          "fp": 2,
+          "true_unmatched": 18,
+          "fn": 15
+        },
+        "matching_by_reference_noise": {
+          "clean": {
+            "tp": 199,
+            "true_unmatched": 8
+          },
+          "format": {
+            "tp": 153,
+            "true_unmatched": 6
+          },
+          "typo": {
+            "tp": 41,
+            "fn": 8,
+            "true_unmatched": 1
+          },
+          "null": {
+            "tp": 51,
+            "fn": 7,
+            "true_unmatched": 3
+          }
+        },
+        "match_methods": {
+          "exact": 200,
+          "normalized": 153,
+          "fuzzy": 93,
+          "unmatched": 31
+        },
+        "exceptions": {
+          "missing_in_erp": {
+            "tp": 18,
+            "fp": 13,
+            "fn": 0
+          },
+          "missing_in_tms": {
+            "tp": 18,
+            "fp": 7,
+            "fn": 0
+          },
+          "duplicate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity_mismatch": {
+            "tp": 31,
+            "fp": 6,
+            "fn": 1
+          },
+          "date_mismatch": {
+            "tp": 48,
+            "fp": 1,
+            "fn": 0
+          },
+          "unreceipted_delivery": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "inventory_drift": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "lines": {
+          "correct": 766,
+          "total": 783
+        },
+        "milestone_status": {
+          "correct": 477,
+          "total": 477
+        }
+      },
+      {
+        "seed": 202,
+        "matching": {
+          "tp": 450,
+          "fp": 2,
+          "fn": 11,
+          "true_unmatched": 18
+        },
+        "matching_by_reference_noise": {
+          "clean": {
+            "tp": 214,
+            "true_unmatched": 8
+          },
+          "null": {
+            "tp": 71,
+            "fn": 5,
+            "true_unmatched": 2
+          },
+          "format": {
+            "tp": 124,
+            "true_unmatched": 6
+          },
+          "typo": {
+            "tp": 41,
+            "fn": 6,
+            "true_unmatched": 2
+          }
+        },
+        "match_methods": {
+          "exact": 214,
+          "fuzzy": 114,
+          "normalized": 124,
+          "unmatched": 27
+        },
+        "exceptions": {
+          "missing_in_erp": {
+            "tp": 18,
+            "fp": 9,
+            "fn": 0
+          },
+          "missing_in_tms": {
+            "tp": 18,
+            "fp": 5,
+            "fn": 0
+          },
+          "duplicate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity_mismatch": {
+            "tp": 30,
+            "fp": 2,
+            "fn": 2
+          },
+          "date_mismatch": {
+            "tp": 48,
+            "fp": 0,
+            "fn": 0
+          },
+          "unreceipted_delivery": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "inventory_drift": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "lines": {
+          "correct": 755,
+          "total": 766
+        },
+        "milestone_status": {
+          "correct": 479,
+          "total": 479
+        }
+      },
+      {
+        "seed": 203,
+        "matching": {
+          "tp": 465,
+          "fp": 1,
+          "true_unmatched": 18,
+          "fn": 10,
+          "false_match": 1
+        },
+        "matching_by_reference_noise": {
+          "null": {
+            "tp": 62,
+            "true_unmatched": 4,
+            "fn": 6,
+            "false_match": 1
+          },
+          "format": {
+            "tp": 152,
+            "true_unmatched": 4
+          },
+          "typo": {
+            "tp": 38,
+            "fn": 4,
+            "true_unmatched": 3
+          },
+          "clean": {
+            "tp": 213,
+            "true_unmatched": 7
+          }
+        },
+        "match_methods": {
+          "fuzzy": 101,
+          "normalized": 152,
+          "unmatched": 28,
+          "exact": 213
+        },
+        "exceptions": {
+          "missing_in_erp": {
+            "tp": 18,
+            "fp": 10,
+            "fn": 1
+          },
+          "missing_in_tms": {
+            "tp": 17,
+            "fp": 5,
+            "fn": 1
+          },
+          "duplicate": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "quantity_mismatch": {
+            "tp": 32,
+            "fp": 2,
+            "fn": 0
+          },
+          "date_mismatch": {
+            "tp": 48,
+            "fp": 1,
+            "fn": 0
+          },
+          "unreceipted_delivery": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "inventory_drift": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "lines": {
+          "correct": 750,
+          "total": 763
+        },
+        "milestone_status": {
+          "correct": 494,
+          "total": 494
+        }
+      }
+    ]
+  },
+  "integrity": {
+    "per_seed": [
+      {
+        "seed": 101,
+        "checks": {
+          "no_rejected_records": true,
+          "no_lost_or_duplicated_records": true,
+          "stored_content_equals_input": true,
+          "reingest_is_noop": true,
+          "resync_is_noop": true,
+          "ledger_matches_receipts": true,
+          "ledger_references_existing_receipts": true,
+          "ledger_excludes_duplicate_receipts": true,
+          "matches_reference_existing_pos": true
+        },
+        "records": 3915,
+        "receipts_synced": 630,
+        "seconds": {
+          "ingest": 7.493137900004513,
+          "reconcile": 0.332240499999898,
+          "inventory_sync": 0.12218919999577338,
+          "end_to_end": 7.947567600000184
+        },
+        "ms_per_receipt_synced": 0.1939511111044022,
+        "records_per_second_end_to_end": 492.6035482856301
+      },
+      {
+        "seed": 102,
+        "checks": {
+          "no_rejected_records": true,
+          "no_lost_or_duplicated_records": true,
+          "stored_content_equals_input": true,
+          "reingest_is_noop": true,
+          "resync_is_noop": true,
+          "ledger_matches_receipts": true,
+          "ledger_references_existing_receipts": true,
+          "ledger_excludes_duplicate_receipts": true,
+          "matches_reference_existing_pos": true
+        },
+        "records": 3985,
+        "receipts_synced": 649,
+        "seconds": {
+          "ingest": 3.819688199997472,
+          "reconcile": 0.2832713000025251,
+          "inventory_sync": 0.07218780000403058,
+          "end_to_end": 4.175147300004028
+        },
+        "ms_per_receipt_synced": 0.11122927581514727,
+        "records_per_second_end_to_end": 954.4573433364029
+      },
+      {
+        "seed": 103,
+        "checks": {
+          "no_rejected_records": true,
+          "no_lost_or_duplicated_records": true,
+          "stored_content_equals_input": true,
+          "reingest_is_noop": true,
+          "resync_is_noop": true,
+          "ledger_matches_receipts": true,
+          "ledger_references_existing_receipts": true,
+          "ledger_excludes_duplicate_receipts": true,
+          "matches_reference_existing_pos": true
+        },
+        "records": 3937,
+        "receipts_synced": 632,
+        "seconds": {
+          "ingest": 3.108153699999093,
+          "reconcile": 0.259607900006813,
+          "inventory_sync": 0.041734799997357186,
+          "end_to_end": 3.4094964000032633
+        },
+        "ms_per_receipt_synced": 0.06603607594518542,
+        "records_per_second_end_to_end": 1154.715986793895
+      },
+      {
+        "seed": 104,
+        "checks": {
+          "no_rejected_records": true,
+          "no_lost_or_duplicated_records": true,
+          "stored_content_equals_input": true,
+          "reingest_is_noop": true,
+          "resync_is_noop": true,
+          "ledger_matches_receipts": true,
+          "ledger_references_existing_receipts": true,
+          "ledger_excludes_duplicate_receipts": true,
+          "matches_reference_existing_pos": true
+        },
+        "records": 3935,
+        "receipts_synced": 645,
+        "seconds": {
+          "ingest": 3.0818505999995978,
+          "reconcile": 0.20174620000034338,
+          "inventory_sync": 0.039034999994328246,
+          "end_to_end": 3.3226317999942694
+        },
+        "ms_per_receipt_synced": 0.06051937983616782,
+        "records_per_second_end_to_end": 1184.3021546976065
+      },
+      {
+        "seed": 105,
+        "checks": {
+          "no_rejected_records": true,
+          "no_lost_or_duplicated_records": true,
+          "stored_content_equals_input": true,
+          "reingest_is_noop": true,
+          "resync_is_noop": true,
+          "ledger_matches_receipts": true,
+          "ledger_references_existing_receipts": true,
+          "ledger_excludes_duplicate_receipts": true,
+          "matches_reference_existing_pos": true
+        },
+        "records": 3996,
+        "receipts_synced": 684,
+        "seconds": {
+          "ingest": 4.1022720000037225,
+          "reconcile": 0.3792384999978822,
+          "inventory_sync": 0.07064900000113994,
+          "end_to_end": 4.552159500002745
+        },
+        "ms_per_receipt_synced": 0.10328801169757301,
+        "records_per_second_end_to_end": 877.8251289300365
+      }
+    ],
+    "records_per_second_end_to_end": {
+      "median": 954.4573433364029,
+      "min": 492.6035482856301,
+      "max": 1184.3021546976065
+    },
+    "ms_per_receipt_synced": {
+      "median": 0.10328801169757301,
+      "min": 0.06051937983616782,
+      "max": 0.1939511111044022
+    }
+  },
+  "latency_seconds": {
+    "ingest": {
+      "median": 3.819688199997472,
+      "min": 3.0818505999995978,
+      "max": 7.493137900004513
+    },
+    "reconcile": {
+      "median": 0.2832713000025251,
+      "min": 0.20174620000034338,
+      "max": 0.3792384999978822
+    },
+    "inventory_sync": {
+      "median": 0.07064900000113994,
+      "min": 0.039034999994328246,
+      "max": 0.12218919999577338
+    },
+    "end_to_end": {
+      "median": 4.175147300004028,
+      "min": 3.3226317999942694,
+      "max": 7.947567600000184
+    }
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "criterion": "Matching precision",
+      "comparison": ">=",
+      "threshold": 0.98,
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "id": "AC2",
+      "criterion": "Matching recall",
+      "comparison": ">=",
+      "threshold": 0.95,
+      "value": 0.9980704293294742,
+      "passed": true
+    },
+    {
+      "id": "AC3",
+      "criterion": "Matching F1",
+      "comparison": ">=",
+      "threshold": 0.96,
+      "value": 0.9990342829550941,
+      "passed": true
+    },
+    {
+      "id": "AC4",
+      "criterion": "Line-status accuracy",
+      "comparison": ">=",
+      "threshold": 0.97,
+      "value": 0.9976987982613142,
+      "passed": true
+    },
+    {
+      "id": "AC5",
+      "criterion": "Exception-detection macro-F1",
+      "comparison": ">=",
+      "threshold": 0.9,
+      "value": 0.9896612986510692,
+      "passed": true
+    },
+    {
+      "id": "AC6",
+      "criterion": "Lowest per-type exception recall",
+      "comparison": ">=",
+      "threshold": 0.85,
+      "value": 0.99,
+      "passed": true
+    },
+    {
+      "id": "AC7",
+      "criterion": "Milestone status accuracy",
+      "comparison": ">=",
+      "threshold": 0.99,
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "id": "AC8",
+      "criterion": "Share of baseline seeds passing all data-integrity checks",
+      "comparison": ">=",
+      "threshold": 1.0,
+      "value": 1.0,
+      "passed": true
+    },
+    {
+      "id": "AC9",
+      "criterion": "Median end-to-end latency in seconds (SQLite, local)",
+      "comparison": "<=",
+      "threshold": 30.0,
+      "value": 4.175147300004028,
+      "passed": true
+    }
+  ],
+  "all_criteria_passed": true
+}

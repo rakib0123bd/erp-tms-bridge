@@ -1,0 +1,4 @@
+po_number,vendor_id,order_date,status,currency,line_number,sku,quantity_ordered,unit_of_measure,promised_date
+PO-10001,V-1003,2026-09-14,open,USD,1,SKU-0007,240,EA,2026-10-30
+PO-10001,V-1003,2026-09-14,open,USD,2,SKU-0019,80,EA,2026-10-30
+PO-10002,V-1011,2026-09-20,open,USD,1,SKU-0033,500,BOX,2026-11-05

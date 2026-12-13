@@ -1,0 +1,7 @@
+{
+  "_note": "SYNTHETIC sample shaped like a Business Central API v2.0 response to GET vendors. Not exported from any real tenant; names are invented.",
+  "value": [
+    {"id": "00000000-0000-4000-8000-000000000201", "number": "V-1003", "displayName": "Synthetic Components Co.", "city": "Exampleville", "state": "OH", "country": "US", "currencyCode": "USD", "blocked": " ", "balance": 0, "lastModifiedDateTime": "2026-07-01T00:00:00Z"},
+    {"id": "00000000-0000-4000-8000-000000000202", "number": "V-1011", "displayName": "Synthetic Fasteners Ltd.", "city": "Sampletown", "state": "", "country": "CN", "currencyCode": "USD", "blocked": "Payment", "balance": 0, "lastModifiedDateTime": "2026-07-01T00:00:00Z"}
+  ]
+}

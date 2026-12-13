@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rakib0123bd/erp-tms-bridge/blob/main/schemas/reconciliation_export.schema.json",
+  "title": "erptmsbridge.reconciliation/v1 export (integration contract with the sibling control-tower project)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "generated_at", "data_label", "summary", "exceptions"],
+  "properties": {
+    "schema": {"const": "erptmsbridge.reconciliation/v1"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "data_label": {"type": "string", "enum": ["synthetic", "user_supplied"]},
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purchase_orders", "shipments", "matched", "unmatched_pos", "unmatched_shipments", "exceptions"],
+      "properties": {
+        "purchase_orders": {"type": "integer", "minimum": 0},
+        "shipments": {"type": "integer", "minimum": 0},
+        "matched": {"type": "integer", "minimum": 0},
+        "unmatched_pos": {"type": "integer", "minimum": 0},
+        "unmatched_shipments": {"type": "integer", "minimum": 0},
+        "exceptions": {"type": "integer", "minimum": 0}
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["exception_id", "type", "severity", "po_number", "shipment_id", "sku", "detail"],
+        "properties": {
+          "exception_id": {"type": "string", "pattern": "^EXC-[0-9]{6}$"},
+          "type": {"enum": ["missing_in_erp", "missing_in_tms", "duplicate", "quantity_mismatch", "date_mismatch", "unreceipted_delivery", "inventory_drift"]},
+          "severity": {"enum": ["low", "medium", "high"]},
+          "po_number": {"type": ["string", "null"]},
+          "shipment_id": {"type": ["string", "null"]},
+          "sku": {"type": ["string", "null"]},
+          "detail": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

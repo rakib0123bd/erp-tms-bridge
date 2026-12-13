@@ -1,0 +1,30 @@
+# Local stack: PostgreSQL + the ERP-TMS Bridge API.
+# NOT exercised in the development environment (no Docker there) - verified only in CI.
+# The credentials below are development defaults; change them before any shared deployment.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bridge
+      POSTGRES_PASSWORD: bridge-dev-only
+      POSTGRES_DB: erptms
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bridge -d erptms"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://bridge:bridge-dev-only@db:5432/erptms
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erp-tms-bridge"
+version = "0.1.0"
+description = "Open-source, vendor-neutral ERP <-> TMS logistics integration framework (research prototype)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Molla Al Rakib Hasan" }]
+keywords = ["erp", "tms", "logistics", "supply-chain", "integration", "reconciliation"]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "sqlalchemy>=2.0",
+    "jsonschema>=4.20",
+    "pyyaml>=6.0",
+    "psycopg[binary]>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+report = ["reportlab>=4.0", "matplotlib>=3.8"]
+
+[project.scripts]
+erptms-bridge = "erptmsbridge.cli:main"
+
+[project.urls]
+Repository = "https://github.com/rakib0123bd/erp-tms-bridge"
+
+# The JSON Schemas and mapping files live at the repository root (schemas/, mappings/) and are
+# also packaged so that a non-editable install can find them.
+[tool.setuptools]
+packages = ["erptmsbridge", "erptmsbridge._schemas", "erptmsbridge._mappings"]
+
+[tool.setuptools.package-dir]
+erptmsbridge = "src/erptmsbridge"
+"erptmsbridge._schemas" = "schemas"
+"erptmsbridge._mappings" = "mappings"
+
+[tool.setuptools.package-data]
+"erptmsbridge._schemas" = ["*.json"]
+"erptmsbridge._mappings" = ["*.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

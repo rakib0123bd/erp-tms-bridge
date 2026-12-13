@@ -1,0 +1,5 @@
+sku,location_code,quantity_on_hand,as_of,snapshot
+SKU-0007,WH-01,1000,2026-09-01,opening
+SKU-0007,WH-01,1240,2026-11-30,current
+SKU-0019,WH-01,240,2026-09-01,opening
+SKU-0019,WH-01,316,2026-11-30,current

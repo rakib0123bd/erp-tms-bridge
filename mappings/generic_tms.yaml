@@ -1,0 +1,45 @@
+# GENERIC EXAMPLE TMS -> canonical ERP-TMS Bridge records.
+#
+# "Example TMS" is NOT a real product. The source field names below are invented to show how a
+# typical TMS / visibility-provider export can be mapped; copy this file and rename the source
+# fields to match your own system. Sample payloads (synthetic): examples/generic_tms/.
+name: generic_tms
+source_system: Generic example TMS (fictional field names, for illustration only)
+null_values: [""]
+
+entities:
+  loads:
+    canonical: shipment
+    fields:
+      shipment_id: {source: loadId, required: true}
+      po_reference: references.purchaseOrder
+      carrier: carrierName
+      container_number: {source: equipment.containerNo, transform: upper}
+      origin_port: {source: portOfLoading, transform: upper}
+      destination_port: {source: portOfDischarge, transform: upper}
+      mode:
+        source: transportMode
+        map: {FCL: ocean, LCL: ocean, OCEAN: ocean, AIR: air, TL: truck, LTL: truck, RAIL: rail, IMDL: intermodal}
+        default: ocean
+      ship_date: {source: departure.scheduled, transform: date, required: true}
+      planned_eta: {source: arrival.scheduled, transform: date}
+    children:
+      lines:
+        source: items
+        fields:
+          sku: {source: itemCode, required: true}
+          quantity_shipped: {source: quantity, transform: float, required: true}
+
+  trackingEvents:
+    canonical: carrier_milestone
+    fields:
+      event_id: {source: eventId, required: true}
+      shipment_id: {source: loadId, required: true}
+      event_code:
+        source: statusCode
+        map: {BK: BOOKED, DP: DEPARTED_ORIGIN, VA: VESSEL_ARRIVED, DS: DISCHARGED, GO: GATE_OUT, DL: DELIVERED}
+        skip_unmapped: true                # events with no canonical milestone are dropped
+      event_time: {source: occurredAt, transform: datetime, required: true}
+      location: {source: unlocode, transform: upper}
+      source: provider
+      estimated_delivery: {source: estimatedDelivery, transform: datetime}

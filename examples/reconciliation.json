@@ -1,0 +1,348 @@
+{
+  "schema": "erptmsbridge.reconciliation/v1",
+  "generated_at": "2026-12-13T03:29:18+00:00",
+  "data_label": "synthetic",
+  "summary": {
+    "purchase_orders": 117,
+    "shipments": 133,
+    "matched": 128,
+    "unmatched_pos": 8,
+    "unmatched_shipments": 5,
+    "exceptions": 37
+  },
+  "exceptions": [
+    {
+      "exception_id": "EXC-000001",
+      "type": "date_mismatch",
+      "severity": "medium",
+      "po_number": "PO-10008",
+      "shipment_id": "SHP-000009",
+      "sku": "SKU-0016",
+      "detail": "goods receipt GR-000008 dated 2026-07-18 precedes ship date 2026-07-21"
+    },
+    {
+      "exception_id": "EXC-000002",
+      "type": "date_mismatch",
+      "severity": "medium",
+      "po_number": "PO-10067",
+      "shipment_id": "SHP-000074",
+      "sku": "SKU-0007",
+      "detail": "goods receipt GR-000127 dated 2026-09-07 precedes ship date 2026-09-11"
+    },
+    {
+      "exception_id": "EXC-000003",
+      "type": "date_mismatch",
+      "severity": "medium",
+      "po_number": "PO-10088",
+      "shipment_id": "SHP-000097",
+      "sku": "SKU-0033",
+      "detail": "goods receipt GR-000167 dated 2026-09-20 precedes ship date 2026-09-24"
+    },
+    {
+      "exception_id": "EXC-000004",
+      "type": "date_mismatch",
+      "severity": "low",
+      "po_number": "PO-10018",
+      "shipment_id": "SHP-000022",
+      "sku": null,
+      "detail": "carrier milestone timestamps contradict the logical milestone order"
+    },
+    {
+      "exception_id": "EXC-000005",
+      "type": "date_mismatch",
+      "severity": "medium",
+      "po_number": "PO-10027",
+      "shipment_id": "SHP-000030",
+      "sku": null,
+      "detail": "ship date 2026-11-09 precedes PO order date 2026-11-17"
+    },
+    {
+      "exception_id": "EXC-000006",
+      "type": "date_mismatch",
+      "severity": "medium",
+      "po_number": "PO-10076",
+      "shipment_id": "SHP-000085",
+      "sku": null,
+      "detail": "ship date 2026-08-19 precedes PO order date 2026-08-25"
+    },
+    {
+      "exception_id": "EXC-000007",
+      "type": "date_mismatch",
+      "severity": "medium",
+      "po_number": "PO-10090",
+      "shipment_id": "SHP-000099",
+      "sku": null,
+      "detail": "ship date 2026-08-17 precedes PO order date 2026-08-25"
+    },
+    {
+      "exception_id": "EXC-000008",
+      "type": "date_mismatch",
+      "severity": "low",
+      "po_number": "PO-10112",
+      "shipment_id": "SHP-000123",
+      "sku": null,
+      "detail": "carrier milestone timestamps contradict the logical milestone order"
+    },
+    {
+      "exception_id": "EXC-000009",
+      "type": "date_mismatch",
+      "severity": "low",
+      "po_number": "PO-10120",
+      "shipment_id": "SHP-000133",
+      "sku": null,
+      "detail": "carrier milestone timestamps contradict the logical milestone order"
+    },
+    {
+      "exception_id": "EXC-000010",
+      "type": "duplicate",
+      "severity": "medium",
+      "po_number": "PO-10046",
+      "shipment_id": "SHP-000050",
+      "sku": "SKU-0012",
+      "detail": "goods receipt GR-000218 repeats GR-000082 (same PO, SKU, quantity, date, location)"
+    },
+    {
+      "exception_id": "EXC-000011",
+      "type": "duplicate",
+      "severity": "medium",
+      "po_number": "PO-10012",
+      "shipment_id": null,
+      "sku": "SKU-0016",
+      "detail": "goods receipt GR-000219 repeats GR-000019 (same PO, SKU, quantity, date, location)"
+    },
+    {
+      "exception_id": "EXC-000012",
+      "type": "duplicate",
+      "severity": "medium",
+      "po_number": "PO-10106",
+      "shipment_id": null,
+      "sku": "SKU-0013",
+      "detail": "goods receipt GR-000220 repeats GR-000203 (same PO, SKU, quantity, date, location)"
+    },
+    {
+      "exception_id": "EXC-000013",
+      "type": "duplicate",
+      "severity": "medium",
+      "po_number": null,
+      "shipment_id": "SHP-000134",
+      "sku": null,
+      "detail": "shipment SHP-000134 repeats SHP-000122 (same reference, container, date, lines)"
+    },
+    {
+      "exception_id": "EXC-000014",
+      "type": "duplicate",
+      "severity": "medium",
+      "po_number": null,
+      "shipment_id": "SHP-000135",
+      "sku": null,
+      "detail": "shipment SHP-000135 repeats SHP-000032 (same reference, container, date, lines)"
+    },
+    {
+      "exception_id": "EXC-000015",
+      "type": "duplicate",
+      "severity": "medium",
+      "po_number": null,
+      "shipment_id": "SHP-000136",
+      "sku": null,
+      "detail": "shipment SHP-000136 repeats SHP-000126 (same reference, container, date, lines)"
+    },
+    {
+      "exception_id": "EXC-000016",
+      "type": "inventory_drift",
+      "severity": "low",
+      "po_number": null,
+      "shipment_id": null,
+      "sku": "SKU-0010",
+      "detail": "WH-02: ERP balance 2443 vs expected 2454 (drift -11)"
+    },
+    {
+      "exception_id": "EXC-000017",
+      "type": "inventory_drift",
+      "severity": "low",
+      "po_number": null,
+      "shipment_id": null,
+      "sku": "SKU-0041",
+      "detail": "WH-01: ERP balance 2213 vs expected 2169 (drift +44)"
+    },
+    {
+      "exception_id": "EXC-000018",
+      "type": "inventory_drift",
+      "severity": "low",
+      "po_number": null,
+      "shipment_id": null,
+      "sku": "SKU-0048",
+      "detail": "WH-02: ERP balance 1809 vs expected 1791 (drift +18)"
+    },
+    {
+      "exception_id": "EXC-000019",
+      "type": "missing_in_erp",
+      "severity": "high",
+      "po_number": null,
+      "shipment_id": "SHP-000094",
+      "sku": null,
+      "detail": "no purchase order matched: reference 'PO#10086' not found in ERP; no purchase order fits item/quantity/date"
+    },
+    {
+      "exception_id": "EXC-000020",
+      "type": "missing_in_erp",
+      "severity": "high",
+      "po_number": null,
+      "shipment_id": "SHP-000095",
+      "sku": null,
+      "detail": "no purchase order matched: reference 'PO-10086' not found in ERP; no purchase order fits item/quantity/date"
+    },
+    {
+      "exception_id": "EXC-000021",
+      "type": "missing_in_erp",
+      "severity": "high",
+      "po_number": null,
+      "shipment_id": "SHP-000115",
+      "sku": null,
+      "detail": "no purchase order matched: reference 'PO-10104' not found in ERP; no purchase order fits item/quantity/date"
+    },
+    {
+      "exception_id": "EXC-000022",
+      "type": "missing_in_erp",
+      "severity": "high",
+      "po_number": null,
+      "shipment_id": "SHP-000130",
+      "sku": null,
+      "detail": "no purchase order matched: reference 'PO-10118' not found in ERP; no purchase order fits item/quantity/date"
+    },
+    {
+      "exception_id": "EXC-000023",
+      "type": "missing_in_erp",
+      "severity": "high",
+      "po_number": null,
+      "shipment_id": "SHP-000131",
+      "sku": null,
+      "detail": "no purchase order matched: reference 'P.O. 10118' not found in ERP; no purchase order fits item/quantity/date"
+    },
+    {
+      "exception_id": "EXC-000024",
+      "type": "missing_in_tms",
+      "severity": "high",
+      "po_number": "PO-10038",
+      "shipment_id": null,
+      "sku": null,
+      "detail": "goods receipts are posted but no shipment record exists in the TMS"
+    },
+    {
+      "exception_id": "EXC-000025",
+      "type": "missing_in_tms",
+      "severity": "high",
+      "po_number": "PO-10043",
+      "shipment_id": null,
+      "sku": null,
+      "detail": "goods receipts are posted but no shipment record exists in the TMS"
+    },
+    {
+      "exception_id": "EXC-000026",
+      "type": "missing_in_tms",
+      "severity": "high",
+      "po_number": "PO-10093",
+      "shipment_id": null,
+      "sku": null,
+      "detail": "goods receipts are posted but no shipment record exists in the TMS"
+    },
+    {
+      "exception_id": "EXC-000027",
+      "type": "missing_in_tms",
+      "severity": "medium",
+      "po_number": null,
+      "shipment_id": "SHP-900001",
+      "sku": null,
+      "detail": "carrier milestones reference a shipment that has no TMS shipment record"
+    },
+    {
+      "exception_id": "EXC-000028",
+      "type": "missing_in_tms",
+      "severity": "medium",
+      "po_number": null,
+      "shipment_id": "SHP-900002",
+      "sku": null,
+      "detail": "carrier milestones reference a shipment that has no TMS shipment record"
+    },
+    {
+      "exception_id": "EXC-000029",
+      "type": "quantity_mismatch",
+      "severity": "high",
+      "po_number": "PO-10055",
+      "shipment_id": "SHP-000061",
+      "sku": "SKU-0021",
+      "detail": "short-shipped: shipped 123 vs ordered 201 (-38.8%)"
+    },
+    {
+      "exception_id": "EXC-000030",
+      "type": "quantity_mismatch",
+      "severity": "medium",
+      "po_number": "PO-10062",
+      "shipment_id": "SHP-000068",
+      "sku": "SKU-0015",
+      "detail": "short-received: received 340 vs shipped 412 (-17.5%)"
+    },
+    {
+      "exception_id": "EXC-000031",
+      "type": "quantity_mismatch",
+      "severity": "high",
+      "po_number": "PO-10064",
+      "shipment_id": "SHP-000070",
+      "sku": "SKU-0023",
+      "detail": "over-shipped: shipped 280 vs ordered 201 (+39.3%)"
+    },
+    {
+      "exception_id": "EXC-000032",
+      "type": "quantity_mismatch",
+      "severity": "high",
+      "po_number": "PO-10094",
+      "shipment_id": "SHP-000103",
+      "sku": "SKU-0043",
+      "detail": "over-shipped: shipped 754 vs ordered 593 (+27.2%)"
+    },
+    {
+      "exception_id": "EXC-000033",
+      "type": "quantity_mismatch",
+      "severity": "high",
+      "po_number": "PO-10100",
+      "shipment_id": "SHP-000109",
+      "sku": "SKU-0013",
+      "detail": "over-received: received 276 vs shipped 203 (+36.0%)"
+    },
+    {
+      "exception_id": "EXC-000034",
+      "type": "quantity_mismatch",
+      "severity": "high",
+      "po_number": "PO-10119",
+      "shipment_id": "SHP-000132",
+      "sku": "SKU-0053",
+      "detail": "short-received: received 284 vs shipped 423 (-32.9%)"
+    },
+    {
+      "exception_id": "EXC-000035",
+      "type": "unreceipted_delivery",
+      "severity": "high",
+      "po_number": "PO-10001",
+      "shipment_id": "SHP-000001",
+      "sku": null,
+      "detail": "delivered 2026-11-13 (17 days ago) but no goods receipt is posted"
+    },
+    {
+      "exception_id": "EXC-000036",
+      "type": "unreceipted_delivery",
+      "severity": "high",
+      "po_number": "PO-10060",
+      "shipment_id": "SHP-000066",
+      "sku": null,
+      "detail": "delivered 2026-10-15 (46 days ago) but no goods receipt is posted"
+    },
+    {
+      "exception_id": "EXC-000037",
+      "type": "unreceipted_delivery",
+      "severity": "high",
+      "po_number": "PO-10097",
+      "shipment_id": "SHP-000106",
+      "sku": null,
+      "detail": "delivered 2026-08-01 (121 days ago) but no goods receipt is posted"
+    }
+  ]
+}
